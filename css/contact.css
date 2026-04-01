@@ -1,0 +1,490 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background-color: #fcfcfc;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 2. ШАПКА (HEADER) */
+.header {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px); /* Ефект матового скла */
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo h2 {
+    font-size: 28px;
+    color: #111;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.nav {
+    display: flex;
+    gap: 30px;
+}
+
+.nav a {
+    text-decoration: none;
+    color: #444;
+    font-weight: 500;
+    transition: 0.3s;
+    position: relative;
+}
+
+.nav a:hover {
+    color: #c9a45c;
+}
+
+/* Лінія під посиланням при наведенні */
+.nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #c9a45c;
+    transition: 0.3s;
+}
+
+.nav a:hover::after {
+    width: 100%;
+}
+
+/* 3. ГОЛОВНИЙ БЛОК (PAGE HERO) */
+.page-hero {
+    
+   background-image: url("../img/main.jpg");    
+    background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+    height: 450px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: rgb(14, 13, 13);
+    padding: 0 20px; /* Чтобы текст не прилипал к краям */
+}
+
+
+.page-hero h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+    animation: fadeInDown 0.8s ease;
+}
+
+.page-hero p {
+    font-size: 20px;
+    opacity: 0.9;
+}
+
+/* 4. СЕКЦІЯ КОНТАКТІВ (CONTACT SECTION) */
+.contact-section {
+    padding: 100px 0;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.contact-info h2 {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.contact-info ul {
+    list-style: none;
+    margin-top: 30px;
+}
+
+.contact-info li {
+    font-size: 18px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.contact-info strong {
+    color: #c9a45c;
+    margin-right: 15px;
+}
+
+/* 5. ФОРМА (CONTACT FORM) */
+.contact-form {
+    background: #fff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+.contact-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-form input, 
+.contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    background: #f9f9f9;
+    font-size: 16px;
+    transition: 0.3s;
+    outline: none;
+}
+
+.contact-form input:focus, 
+.contact-form textarea:focus {
+    background: #fff;
+    border-color: #c9a45c;
+    box-shadow: 0 5px 15px rgba(201, 164, 92, 0.1);
+}
+
+.contact-form textarea {
+    height: 150px;
+    resize: none;
+}
+
+.contact-form button {
+    background: #111;
+    color: #fff;
+    padding: 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contact-form button:hover {
+    background: #c9a45c;
+    transform: translateY(-3px);
+}
+
+/* 6. МАПА ТА ФУТЕР */
+.map {
+    margin-top: 50px;
+    filter: grayscale(100%) invert(90%); /* Стильна темна мапа */
+    transition: 0.5s;
+}
+
+.map:hover {
+    filter: none; /* Кольорова мапа при наведенні */
+}
+
+.footer {
+    background: #111; /* Темний фон */
+    color: #fff;      /* Білий текст */
+    padding: 60px 0 20px;
+    margin-top: 80px;
+}
+
+/* Контейнер для колонок */
+.footer-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #333; /* Роздільна лінія */
+}
+
+/* Стилі заголовків у футері */
+.footer-col h3 {
+    font-size: 24px;
+    color: #c9a45c; /* Твій золотий колір */
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.footer-col h4 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+/* Полоска під заголовком */
+.footer-col h4::after {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 2px;
+    background: #c9a45c;
+    margin-top: 8px;
+}
+
+/* Список посилань */
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+    color: #aaa;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: #fff;
+    padding-left: 5px; /* Ефект зміщення при наведенні */
+}
+
+/* Текст та контакти */
+.footer-col p {
+    color: #aaa;
+    line-height: 1.6;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* Нижня частина з копірайтом */
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    color: #666;
+    font-size: 13px;
+}
+
+/* Анімація */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* АДАПТИВНІСТЬ */
+@media (max-width: 992px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+    .page-hero h1 { font-size: 36px; }
+}
+
+
+/* --- Адаптив для планшетов 768px --- */
+@media (max-width: 768px) {
+    .page-hero {
+        height: 300px;
+        padding: 0 20px;
+    }
+    .page-hero h1 {
+        font-size: 28px;
+    }
+    .page-hero p {
+        font-size: 16px;
+    }
+
+    .contact-section {
+        padding: 60px 20px;
+    }
+
+    .contact-form {
+        padding: 30px;
+    }
+
+    .contact-info h2 {
+        font-size: 28px;
+    }
+
+    .contact-info li {
+        font-size: 16px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .contact-form button {
+        padding: 15px;
+        font-size: 15px;
+    }
+
+    .map iframe {
+        height: 250px;
+    }
+}
+
+
+
+/* --- Адаптив для маленьких экранов 300–400px --- */
+@media (max-width: 400px) and (min-width: 300px) {
+    /* PAGE HERO */
+    .page-hero {
+        height: 220px;
+        padding: 0 10px;
+    }
+    .page-hero h1 {
+        font-size: 20px;
+        line-height: 1.2;
+        margin-bottom: 5px;
+    }
+    .page-hero p {
+        font-size: 12px;
+        opacity: 0.9;
+    }
+
+    /* CONTACT SECTION */
+    .contact-section {
+        padding: 30px 10px;
+    }
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    /* CONTACT INFO */
+    .contact-info h2 {
+        font-size: 20px;
+        margin-bottom: 15px;
+    }
+    .contact-info p {
+        font-size: 13px;
+        margin-bottom: 15px;
+    }
+    .contact-info li {
+        font-size: 12px;
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 15px;
+    }
+    .contact-info strong {
+        margin-bottom: 5px;
+    }
+
+    /* CONTACT FORM */
+    .contact-form {
+        padding: 20px;
+    }
+    .contact-form input,
+    .contact-form textarea {
+        padding: 10px;
+        font-size: 13px;
+    }
+    .contact-form textarea {
+        height: 120px;
+    }
+    .contact-form button {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    /* MAP */
+    .map iframe {
+        height: 180px;
+    }
+
+    /* HEADER */
+    .logo h2 {
+        font-size: 22px;
+    }
+    .nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .nav a {
+        font-size: 12px;
+    }
+
+    /* FOOTER */
+    .footer-wrapper {
+        gap: 20px;
+    }
+    .footer-col h3 {
+        font-size: 18px;
+    }
+    .footer-col h4 {
+        font-size: 14px;
+    }
+    .footer-col p, .footer-col ul li a {
+        font-size: 12px;
+    }
+    .footer-bottom {
+        font-size: 11px;
+    }
+}
+
+/* --- Адаптив для маленьких экранов 300–400px --- */
+@media (max-width: 400px) and (min-width: 300px) {
+    .page-hero {
+        height: 250px;
+        padding: 0 15px;
+    }
+    .page-hero h1 {
+        font-size: 22px;
+    }
+    .page-hero p {
+        font-size: 14px;
+    }
+
+    .contact-section {
+        padding: 40px 15px;
+    }
+
+    .contact-form {
+        padding: 20px;
+    }
+
+    .contact-info h2 {
+        font-size: 20px;
+    }
+
+    .contact-info li {
+        font-size: 13px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .contact-form button {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .map iframe {
+        height: 200px;
+    }
+}

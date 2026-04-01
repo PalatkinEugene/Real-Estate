@@ -1,0 +1,608 @@
+.header {
+    background-color: #ffffff; /* Белый фон */
+    padding: 20px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1); /* Легкая тень снизу */
+    position: sticky; /* Шапка будет прилипать к верху при скролле */
+    top: 0;
+    z-index: 1000;
+}
+
+/* Контейнер внутри шапки */
+.header .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between; /* Логотип слева, Нав справа */
+    align-items: center; /* Выравнивание по вертикали */
+}
+
+/* Стили логотипа */
+.logo h2 {
+    margin: 0;
+    font-size: 28px;
+    color: #111;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Стили навигации */
+.nav {
+    display: flex;
+    gap: 25px; /* Расстояние между ссылками */
+}
+
+.nav a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+/* Эффект при наведении на ссылки */
+.nav a:hover {
+    color: #c9a45c; /* Золотистый цвет из твоего стиля фильтров */
+}
+
+
+/* 1. Сетка для всех карточек */
+.properties-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Авто-колонки */
+    gap: 30px; /* Расстояние между карточками */
+    padding: 20px;
+}
+
+/* 2. Сама карточка */
+.property-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden; /* Чтобы картинка не вылезала за скругленные углы */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.property-card:hover {
+    transform: translateY(-10px); /* Всплытие при наведении */
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* 3. Картинка внутри карточки */
+.property-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover; /* Чтобы фото не сплющивалось */
+}
+
+/* 4. Контент внутри карточки */
+.property-info {
+    padding: 20px;
+}
+
+.property-info h3 {
+    font-size: 22px;
+    color: #c9a45c; /* Золотистый акцент на цене */
+    margin-bottom: 8px;
+}
+
+.property-info p {
+    font-size: 16px;
+    color: #333;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.property-info span {
+    display: block;
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+}
+
+/* 5. Кнопка "View Details" */
+.property-info a {
+    display: inline-block;
+    text-decoration: none;
+    color: #111;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    border: 1px solid #111;
+    padding: 10px 20px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.property-info a:hover {
+    background: #111;
+    color: #fff;
+}
+
+
+.properties-grid {
+    display: grid;
+    /* Створюємо 3 колонки однакової ширини */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px; /* Відстань між картками */
+    padding: 40px 0;
+}
+
+/* Сама картка */
+.property-card {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.property-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* Картинка всередині */
+.property-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover; /* Щоб фото не стискалося */
+}
+
+/* Інфо-блок */
+.property-info {
+    padding: 20px;
+    text-align: left;
+}
+
+.property-info h3 {
+    font-size: 24px;
+    margin-bottom: 5px;
+    color: #111;
+}
+
+.property-info p {
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.property-info span {
+    display: block;
+    font-size: 14px;
+    color: #999;
+    margin-bottom: 15px;
+}
+
+.property-info a {
+    display: inline-block;
+    color: #c9a45c;
+    text-decoration: none;
+    font-weight: bold;
+    border-bottom: 2px solid transparent;
+    transition: 0.3s;
+}
+
+.property-info a:hover {
+    border-bottom-color: #c9a45c;
+}
+
+
+.page-hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('img/hero-bg.jpg') no-repeat center center/cover; /* Темный фильтр + картинка */
+    background-color: #222; /* Запасной цвет, если картинка не подгрузится */
+    height: 400px;           /* Высота блока */
+    display: flex;
+    flex-direction: column;  /* Текст в колонку (заголовок над параграфом) */
+    justify-content: center; /* Центр по вертикали */
+    align-items: center;     /* Центр по горизонтали */
+    text-align: center;
+    color: #fff;             /* Белый цвет текста */
+    padding: 0 20px;
+}
+
+/* Заголовок */
+.page-hero h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+/* Описание (параграф) */
+.page-hero p {
+    font-size: 20px;
+    opacity: 0.9;            /* Легкая прозрачность для стиля */
+    max-width: 600px;        /* Чтобы текст не растягивался слишком сильно */
+}
+
+
+.filters {
+    background: #f4f4f4; /* Светлый фон для контраста */
+    padding: 50px 0;
+}
+
+.filter-box {
+    display: flex;
+    justify-content: center; /* Центровка элементов */
+    align-items: center;
+    gap: 15px;               /* Расстояние между полями */
+    flex-wrap: wrap;         /* Чтобы на телефонах переносились */
+}
+
+/* Стилизация Input и Select */
+.filter-box input, 
+.filter-box select {
+    padding: 12px 15px;
+    width: 220px;
+    border: 1px solid #ddd;
+    border-radius: 5px;      /* Скругление */
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s ease;
+    background-color: white;
+}
+
+/* Эффект при клике */
+.filter-box input:focus, 
+.filter-box select:focus {
+    border-color: #c9a45c;   /* Цвет под золото (как у ссылок) */
+    box-shadow: 0 0 5px rgba(201, 164, 92, 0.3);
+}
+
+/* Кнопка Search */
+.filter-box button {
+    background: #111;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.filter-box button:hover {
+    background: #c9a45c; /* Меняет цвет при наведении */
+}
+
+.footer {
+    background: #111; /* Темний фон */
+    color: #fff;      /* Білий текст */
+    padding: 60px 0 20px;
+    margin-top: 80px;
+}
+
+/* Контейнер для колонок */
+.footer-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #333; /* Роздільна лінія */
+}
+
+/* Стилі заголовків у футері */
+.footer-col h3 {
+    font-size: 24px;
+    color: #c9a45c; /* Твій золотий колір */
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.footer-col h4 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+/* Полоска під заголовком */
+.footer-col h4::after {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 2px;
+    background: #c9a45c;
+    margin-top: 8px;
+}
+
+/* Список посилань */
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+    color: #aaa;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: #fff;
+    padding-left: 5px; /* Ефект зміщення при наведенні */
+}
+
+/* Текст та контакти */
+.footer-col p {
+    color: #aaa;
+    line-height: 1.6;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* Нижня частина з копірайтом */
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    color: #666;
+    font-size: 13px;
+}
+
+
+
+/* Планшеты до 768px */
+@media (max-width: 768px) {
+
+    /* Шапка: логотип и навигация */
+    .header .container {
+        flex-direction: column; /* Логотип сверху, меню снизу */
+        align-items: center;
+        gap: 15px;
+    }
+
+    .nav {
+        flex-wrap: wrap; /* Меню переносится на следующую строку при необходимости */
+        justify-content: center;
+        gap: 15px;
+    }
+
+    /* Page Hero */
+    .page-hero h1 {
+        font-size: 36px;
+    }
+    .page-hero p {
+        font-size: 18px;
+    }
+
+    /* Фильтры */
+    .filter-box {
+        flex-direction: row;
+        flex-wrap: wrap; /* Позволяет переносить элементы, если не помещаются */
+        gap: 10px;
+        justify-content: center;
+    }
+
+    .filter-box input,
+    .filter-box select,
+    .filter-box button {
+        width: auto;
+        flex: 1 1 200px; /* Минимальная ширина 200px, растягивается при необходимости */
+    }
+
+    /* Сетка карточек */
+    .properties-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 колонки */
+        gap: 25px;
+        padding: 30px 0;
+    }
+
+    .property-card img {
+        height: 200px;
+    }
+
+    .property-info h3 {
+        font-size: 22px;
+    }
+
+    .property-info p,
+    .property-info span {
+        font-size: 15px;
+    }
+
+    .property-info a {
+        padding: 10px 18px;
+        font-size: 13px;
+    }
+
+    /* Футер */
+    .footer-wrapper {
+        grid-template-columns: repeat(2, 1fr); /* Две колонки на планшете */
+        gap: 30px;
+    }
+
+    .footer-col h3 {
+        font-size: 22px;
+    }
+
+    .footer-col h4 {
+        font-size: 16px;
+    }
+}
+
+
+/* Для экранов от 300px до 400px */
+@media (min-width: 300px) and (max-width: 400px) {
+
+    /* Шапка */
+    .header .container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 0 10px;
+    }
+
+    .logo h2 {
+        font-size: 22px;
+    }
+
+    .nav {
+        flex-direction: column;
+        width: 100%;
+        gap: 6px;
+    }
+
+    .nav a {
+        font-size: 14px;
+        width: 100%;
+        text-align: left;
+    }
+
+    /* Page Hero */
+    .page-hero h1 {
+        font-size: 24px;
+    }
+    .page-hero p {
+        font-size: 14px;
+        max-width: 100%;
+    }
+
+    /* Фильтры */
+    .filter-box {
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .filter-box input,
+    .filter-box select,
+    .filter-box button {
+        width: 100%;
+        font-size: 14px;
+        padding: 10px 12px;
+    }
+
+    /* Сетка карточек */
+    .properties-grid {
+        grid-template-columns: 1fr; /* 1 колонка */
+        gap: 15px;
+        padding: 15px 0;
+    }
+
+    .property-card img {
+        height: 160px;
+    }
+
+    .property-info h3 {
+        font-size: 18px;
+    }
+
+    .property-info p,
+    .property-info span {
+        font-size: 13px;
+    }
+
+    .property-info a {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+
+    /* Футер */
+    .footer-wrapper {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .footer-col h3 {
+        font-size: 18px;
+    }
+
+    .footer-col h4 {
+        font-size: 14px;
+    }
+
+    .footer-col p,
+    .footer-col ul li a {
+        font-size: 12px;
+    }
+}
+
+
+/* Мобильные устройства до 425px */
+@media (max-width: 425px) {
+
+    /* Шапка: логотип и навигация */
+    .header .container {
+        flex-direction: column; /* Логотип сверху, меню снизу */
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .nav {
+        flex-direction: column; /* Меню вертикально */
+        gap: 10px;
+        width: 100%;
+    }
+
+    .nav a {
+        font-size: 16px;
+        width: 100%;
+        text-align: left;
+    }
+
+    /* Page Hero */
+    .page-hero h1 {
+        font-size: 28px;
+    }
+    .page-hero p {
+        font-size: 16px;
+    }
+
+    /* Фильтры */
+    .filter-box {
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .filter-box input,
+    .filter-box select,
+    .filter-box button {
+        width: 100%;
+    }
+
+    /* Сетка карточек */
+    .properties-grid {
+        grid-template-columns: 1fr; /* 1 колонка на мобильных */
+        padding: 20px 0;
+        gap: 20px;
+    }
+
+    .property-card img {
+        height: 180px;
+    }
+
+    .property-info h3 {
+        font-size: 20px;
+    }
+
+    .property-info p,
+    .property-info span {
+        font-size: 14px;
+    }
+
+    .property-info a {
+        padding: 8px 16px;
+        font-size: 12px;
+    }
+
+    /* Футер */
+    .footer-wrapper {
+        grid-template-columns: 1fr; /* Колонки друг под другом */
+        gap: 20px;
+    }
+
+    .footer-col h3 {
+        font-size: 20px;
+    }
+
+    .footer-col h4 {
+        font-size: 16px;
+    }
+}
